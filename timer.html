@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechovate 1.0 – 24h Countdown</title>
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #0a1628;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.2;
+        }
+
+        /* Animated Background with Video */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            opacity: 0.4;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                    rgba(10, 22, 40, 0.7) 0%,
+                    rgba(10, 22, 40, 0.5) 50%,
+                    rgba(10, 22, 40, 0.7) 100%);
+        }
+
+        .circuit-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, rgba(0, 191, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(rgba(0, 191, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            width: 100%;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 32px;
+            /* Controlled spacing for vertical rhythm */
+            overflow: hidden;
+        }
+
+        /* Logo Section */
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            animation: fadeInDown 1s ease-out;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .logo-placeholder span {
+            color: #40e0d0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .department-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            color: #40e0d0;
+            letter-spacing: 4px;
+            margin: 0;
+            font-weight: 500;
+            text-transform: uppercase;
+            animation: fadeInDown 1.2s ease-out;
+            flex-shrink: 0;
+        }
+
+        .presents-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            color: rgba(0, 191, 255, 0.9);
+            letter-spacing: 10px;
+            margin: 0;
+            font-weight: 300;
+            animation: fadeInDown 1.4s ease-out;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .main-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+            /* Hero image takes remaining space */
+            min-height: 0;
+            width: 100%;
+            animation: fadeInDown 1.6s ease-out;
+        }
+
+        .name-img {
+            height: 100%;
+            max-height: 48rem;
+            /* Restore heroic size as cap */
+            width: auto;
+            max-width: 95%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 60px rgba(0, 191, 255, 0.9));
+            display: block;
+        }
+
+        @keyframes glowPulse {
+            from {
+                filter: drop-shadow(0 0 20px rgba(0, 191, 255, 0.6));
+            }
+
+            to {
+                filter: drop-shadow(0 0 40px rgba(64, 224, 208, 1));
+            }
+        }
+
+        .subtitle {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            color: #40e0d0;
+            letter-spacing: 6px;
+            margin: 0;
+            font-weight: 300;
+            text-transform: uppercase;
+            animation: fadeInDown 1.8s ease-out;
+            opacity: 0.9;
+            flex-shrink: 0;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #00bfff, #40e0d0);
+            color: #0a1628;
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 24px rgba(0, 191, 255, 0.5);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 191, 255, 0.9);
+        }
+
+        .timer-section {
+            display: none;
+            margin: 0;
+            padding: 0;
+            animation: fadeIn 1s ease-out;
+            flex-shrink: 0;
+            width: 100%;
+        }
+
+        .timer-section.active {
+            display: block;
+        }
+
+        .timer-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            /* Increased for prominence */
+            color: #40e0d0;
+            margin-bottom: 12px;
+            letter-spacing: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            /* Standardized gap as requested */
+            margin: 15px 0;
+            flex-wrap: nowrap;
+        }
+
+        .time-unit {
+            background: rgba(10, 22, 40, 0.8);
+            border: 2px solid rgba(0, 191, 255, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            min-width: 150px;
+            aspect-ratio: 1 / 1;
+            /* Ensures perfect boxes */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 24px rgba(0, 191, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .time-unit:hover {
+            border-color: #40e0d0;
+            box-shadow: 0 0 40px rgba(64, 224, 208, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .time-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            /* Increased for prominence */
+            font-weight: 700;
+            background: linear-gradient(135deg, #00bfff, #40e0d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #40e0d0;
+            margin-top: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .show-controls-btn {
+            background: rgba(0, 191, 255, 0.2);
+            border: 2px solid #00bfff;
+            color: #00bfff;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            margin-top: 24px;
+            display: none;
+        }
+
+        .show-controls-btn.active {
+            display: inline-block;
+        }
+
+        .show-controls-btn:hover {
+            background: rgba(0, 191, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .controls {
+            background: rgba(10, 22, 40, 0.6);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 32px auto;
+            max-width: 750px;
+            display: none;
+        }
+
+        .controls.active {
+            display: block;
+        }
+
+        .control-section {
+            margin: 16px 0;
+        }
+
+        .control-section h3 {
+            color: #40e0d0;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: rgba(0, 191, 255, 0.2);
+            border: 2px solid #00bfff;
+            color: #00bfff;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .control-btn:hover {
+            background: rgba(0, 191, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .control-btn.danger {
+            border-color: #ff4444;
+            color: #ff4444;
+            background: rgba(255, 68, 68, 0.2);
+        }
+
+        .control-btn.danger:hover {
+            background: rgba(255, 68, 68, 0.4);
+            box-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+        }
+
+        .control-btn.success {
+            border-color: #40e0d0;
+            color: #40e0d0;
+            background: rgba(64, 224, 208, 0.2);
+        }
+
+        .control-btn.success:hover {
+            background: rgba(64, 224, 208, 0.4);
+            box-shadow: 0 0 20px rgba(64, 224, 208, 0.5);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                gap: 20px;
+                padding: 15px;
+                min-height: 100vh;
+            }
+
+            .timer-display {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .time-unit {
+                min-width: 100px;
+                padding: 10px;
+            }
+
+            .time-value {
+                font-size: 2.5rem;
+            }
+
+            .name-img {
+                height: 20rem;
+            }
+
+            .department-text {
+                font-size: 0.9rem;
+            }
+
+            .presents-text {
+                font-size: 1rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .timer-display {
+                gap: 20px;
+            }
+
+            .time-unit {
+                padding: 20px 25px;
+                min-width: 120px;
+            }
+
+            .time-value {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="animated-bg">
+        <!-- Video Background - Replace 'background.mp4' with your video filename -->
+        <video class="video-background" autoplay loop muted playsinline>
+            <source src="background.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <!-- Dark overlay to make text readable -->
+        <div class="video-overlay"></div>
+
+        <!-- Optional circuit pattern on top -->
+        <div class="circuit-pattern"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo Placeholder -->
+        <div class="logo-placeholder">
+            <img src="logo.png" alt="College Logo">
+        </div>
+
+        <!-- Department and Event Info -->
+        <div class="department-text">Department of Mechanical Engineering</div>
+        <div class="presents-text">P R E S E N T S</div>
+
+        <!-- Main Title -->
+        <h1 class="main-title"><img src="name.png" alt="Mechovate" class="name-img"></h1>
+        <p class="subtitle">24-Hour Hackathon Challenge</p>
+
+        <button class="start-btn" id="startBtn">
+            Start Countdown
+        </button>
+
+        <button class="show-controls-btn" id="showControlsBtn">
+            Show Controls
+        </button>
+
+        <div class="timer-section" id="timerSection">
+            <h2 class="timer-title">ENDS IN</h2>
+
+            <div class="timer-display">
+                <div class="time-unit">
+                    <div class="time-value" id="hours">24</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+
+            <div class="controls" id="controls">
+                <div class="control-section">
+                    <h3>⏱ Add Time</h3>
+                    <div class="btn-group">
+                        <button class="control-btn" onclick="addTime(5)"> 5 min</button>
+                        <button class="control-btn" onclick="addTime(10)"> 10 min</button>
+                        <button class="control-btn" onclick="addTime(30)"> 30 min</button>
+                        <button class="control-btn" onclick="addTime(60)"> 1 hour</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3> Remove Time</h3>
+                    <div class="btn-group">
+                        <button class="control-btn danger" onclick="removeTime(5)"> 5 min</button>
+                        <button class="control-btn danger" onclick="removeTime(10)"> 10 min</button>
+                        <button class="control-btn danger" onclick="removeTime(30)"> 30 min</button>
+                        <button class="control-btn danger" onclick="removeTime(60)"> 1 hour</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3> Timer Control</h3>
+                    <div class="btn-group">
+                        <button class="control-btn success" id="pauseBtn" onclick="togglePause()"> Pause</button>
+                        <button class="control-btn danger" onclick="resetTimer()"> Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let totalSeconds = 24 * 60 * 60;
+        let interval = null;
+        let isPaused = false;
+        let controlsVisible = false;
+
+        const startBtn = document.getElementById('startBtn');
+        const showControlsBtn = document.getElementById('showControlsBtn');
+        const timerSection = document.getElementById('timerSection');
+        const controls = document.getElementById('controls');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const hoursDisplay = document.getElementById('hours');
+        const minutesDisplay = document.getElementById('minutes');
+        const secondsDisplay = document.getElementById('seconds');
+
+        startBtn.addEventListener('click', function () {
+            startBtn.style.display = 'none';
+            timerSection.classList.add('active');
+            showControlsBtn.classList.add('active');
+            startTimer();
+        });
+
+        showControlsBtn.addEventListener('click', function () {
+            controlsVisible = !controlsVisible;
+            if (controlsVisible) {
+                controls.classList.add('active');
+                showControlsBtn.textContent = ' Hide Controls';
+            } else {
+                controls.classList.remove('active');
+                showControlsBtn.textContent = ' Show Controls';
+            }
+        });
+
+        function startTimer() {
+            if (interval) {
+                clearInterval(interval);
+                interval = null;
+            }
+
+            interval = setInterval(function () {
+                if (!isPaused && totalSeconds > 0) {
+                    totalSeconds--;
+                    updateDisplay();
+                } else if (totalSeconds === 0) {
+                    clearInterval(interval);
+                    interval = null;
+                    alert(' Hackathon time is up!');
+                }
+            }, 1000);
+        }
+
+        function updateDisplay() {
+            const h = Math.floor(totalSeconds / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+
+            hoursDisplay.textContent = String(h).padStart(2, '0');
+            minutesDisplay.textContent = String(m).padStart(2, '0');
+            secondsDisplay.textContent = String(s).padStart(2, '0');
+        }
+
+        function addTime(minutes) {
+            totalSeconds += minutes * 60;
+            updateDisplay();
+        }
+
+        function removeTime(minutes) {
+            totalSeconds = Math.max(0, totalSeconds - minutes * 60);
+            updateDisplay();
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            if (isPaused) {
+                pauseBtn.textContent = ' Resume';
+            } else {
+                pauseBtn.textContent = ' Pause';
+            }
+        }
+
+        function resetTimer() {
+            if (!confirm('Are you sure you want to reset the timer to 24 hours?')) {
+                return;
+            }
+
+            // Stop the current timer
+            if (interval !== null) {
+                clearInterval(interval);
+                interval = null;
+            }
+
+            // Reset all state
+            totalSeconds = 24 * 60 * 60;
+            isPaused = false;
+
+            // Reset button text
+            pauseBtn.textContent = ' Pause';
+
+            // Update display immediately
+            hoursDisplay.textContent = '24';
+            minutesDisplay.textContent = '00';
+            secondsDisplay.textContent = '00';
+
+            // Start timer again
+            startTimer();
+        }
+    </script>
+</body>
+
+</html>
